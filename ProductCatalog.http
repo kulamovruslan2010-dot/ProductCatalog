@@ -1,0 +1,67 @@
+@host = http://localhost:5000
+
+### Получить все категории
+GET {{host}}/api/categories
+
+### Получить категорию по Id
+GET {{host}}/api/categories/1
+
+### Создать категорию
+POST {{host}}/api/categories
+Content-Type: application/json
+
+{
+  "name": "Спорттовары",
+  "description": "Инвентарь для спорта"
+}
+
+### Ошибка валидации: пустое название (вернётся 400)
+POST {{host}}/api/categories
+Content-Type: application/json
+
+{
+  "name": ""
+}
+
+### Обновить категорию
+PUT {{host}}/api/categories/1
+Content-Type: application/json
+
+{
+  "name": "Электроника и техника",
+  "description": "Обновлённое описание"
+}
+
+### Удалить категорию (если в ней есть товары — вернётся 409)
+DELETE {{host}}/api/categories/3
+
+### Получить все товары
+GET {{host}}/api/products
+
+### Получить товар по Id
+GET {{host}}/api/products/1
+
+### Создать товар
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Мышь Logitech MX Master 3S",
+  "description": "Беспроводная мышь",
+  "price": 10990.00,
+  "categoryId": 1
+}
+
+### Обновить товар
+PUT {{host}}/api/products/2
+Content-Type: application/json
+
+{
+  "name": "Смартфон Samsung Galaxy A55",
+  "description": "8/256 ГБ, синий",
+  "price": 37990.00,
+  "categoryId": 1
+}
+
+### Удалить товар
+DELETE {{host}}/api/products/4
